@@ -1,0 +1,255 @@
+:root {
+  --avocado-dark: #33430f;
+  --avocado: #5f7a1f;
+  --avocado-light: #8caa3e;
+  --cream: #fdfaf1;
+  --ink: #26301a;
+  --muted: #6b7160;
+  --line: #e3ddc9;
+  --white: #ffffff;
+  --warn: #a3540a;
+  --warn-bg: #fdf1e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 5vw;
+  background: var(--avocado-dark);
+  color: var(--white);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  font-size: 24px;
+}
+
+.tagline {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1080px;
+  margin: 32px auto;
+  padding: 0 5vw;
+}
+
+.panel {
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.panel h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.sub {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 20px;
+  border: 2px dashed var(--avocado-light);
+  border-radius: 10px;
+  background: #f8fbef;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone.dragover {
+  border-color: var(--avocado);
+  background: #f0f6e2;
+}
+
+.dropzone img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 8px;
+}
+
+.storage-select {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+  padding: 0;
+  border: none;
+}
+
+.storage-select legend {
+  padding: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.storage-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.storage-option:has(input:checked) {
+  border-color: var(--avocado);
+  background: #f4f8ea;
+}
+
+.storage-option small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+button#submit-btn {
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 8px;
+  background: var(--avocado);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button#submit-btn:disabled {
+  background: #b9c298;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 12px;
+  color: #b3261e;
+  font-size: 13px;
+}
+
+.result-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.placeholder {
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.result-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.confidence {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f0f6e2;
+  color: var(--avocado-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.result-block {
+  margin-top: 18px;
+}
+
+.result-block h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.plan-message {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--avocado-dark);
+}
+
+.warnings {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 13px;
+}
+
+.warnings ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.disclaimer {
+  max-width: 1080px;
+  margin: 0 auto 40px;
+  padding: 0 5vw;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .storage-select {
+    grid-template-columns: 1fr;
+  }
+}
